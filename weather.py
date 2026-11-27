@@ -1,3 +1,4 @@
+import os
 import requests
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -147,10 +148,14 @@ if __name__ == "__main__":
     "Singapore", "Hong Kong", "Barcelona", "Vienna", "Budapest", "Warsaw", "Prague", "Dublin", "Brussels", "Amsterdam",
     "Zurich", "Geneva", "Stockholm", "Oslo", "Helsinki", "Copenhagen", "Doha", "Riyadh", "Tehran", "Kuala Lumpur"]
 
+    # Prefer Streamlit secrets for deployment; use an environment variable locally.
     try:
-        api_key = open("api_key.txt").read().strip()
-    except FileNotFoundError:
-        st.error("API key file not found. Please check the path and try again.")
+        api_key = st.secrets.get("OPENWEATHER_API_KEY", "")
+    except (FileNotFoundError, KeyError):
+        api_key = ""
+    api_key = api_key or os.getenv("OPENWEATHER_API_KEY", "")
+    if not api_key:
+        st.error("OpenWeatherMap API key is missing. Configure OPENWEATHER_API_KEY in Streamlit secrets or your environment.")
         st.stop()
 
     st.info("Fetching real-time weather data...")
