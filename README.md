@@ -1,85 +1,96 @@
-Live Weather Data Dashboard
-A real-time interactive dashboard built with Python, Streamlit, and the OpenWeatherMap API that visualizes weather conditions across 50+ major cities around the world. This project integrates data fetching, cleaning, and advanced visualizations into a clean and informative web app.
+# Live Weather Data Dashboard
 
- Features
- Real-time weather data using OpenWeatherMap API
+A Streamlit dashboard that retrieves current weather observations from the OpenWeatherMap Current Weather API for a curated set of cities, prepares the returned data, and presents comparative visualizations.
 
- Key metrics: Temperature, Feels Like, Humidity, Pressure, Wind Speed, Cloudiness, and more
+## Features
 
- Sunrise, Sunset, and Daylight Duration calculation
+- Fetches current conditions for 50 selected cities.
+- Displays temperature, feels-like temperature, humidity, pressure, wind speed, visibility, weather condition, sunrise, sunset, and cloudiness.
+- Derives daylight duration and converts visibility and wind speed into display-friendly units.
+- Presents temperature and wind comparisons, weather-condition distribution, humidity distribution, visibility-versus-temperature, and feels-like-versus-humidity charts.
 
- Visualizations: bar plots, line charts, histograms, pie charts, jointplots, boxplots
+## Architecture
 
- Covers major global cities for a comparative overview
+```text
+OpenWeatherMap API
+        |
+        v
+Python requests client
+        |
+        v
+Collect city weather JSON
+        |
+        v
+Pandas DataFrame
+        |
+        v
+Data cleaning and unit conversion
+        |
+        v
+Streamlit table + Matplotlib / Seaborn charts
+```
 
- Built with Streamlit for fast deployment and interactive viewing
+## Technology stack
 
-Project Structure
-graphql
-Copy
-Edit
-weather-dashboard/
-│
-├── weather_dashboard.py      # Main Streamlit app
-├── api_key.txt               # Your OpenWeatherMap API key (excluded from repo)
-├── README.md                 # Project description and setup
-🔧 How to Run
-Clone the repository:
+- Python
+- Streamlit
+- Requests
+- Pandas
+- Matplotlib
+- Seaborn
+- OpenWeatherMap Current Weather API
 
-bash
-Copy
-Edit
-git clone https://github.com/your-username/weather-data-dashboard.git
-cd weather-data-dashboard
-Install dependencies:
+## Setup
 
-bash
-Copy
-Edit
+**Prerequisites:** Python 3.9+ and an OpenWeatherMap API key.
+
+```bash
+git clone https://github.com/SonuKumar-suman09/live-weather-data-visualization.git
+cd live-weather-data-visualization
+
+python -m venv .venv
+# Windows
+.venv\Scripts\activate
+# macOS / Linux
+source .venv/bin/activate
+
+python -m pip install --upgrade pip
 pip install -r requirements.txt
-Add your API key:
+```
 
-Create a file named api_key.txt in the project root
+Set the API key as an environment variable before running:
 
-Paste your OpenWeatherMap API key inside (no quotes)
+**Windows PowerShell**
+```powershell
+$env:OPENWEATHER_API_KEY="your_api_key"
+streamlit run weather.py
+```
 
-Launch the app:
+**macOS / Linux**
+```bash
+export OPENWEATHER_API_KEY="your_api_key"
+streamlit run weather.py
+```
 
-bash
-Copy
-Edit
-streamlit run weather_dashboard.py
-📷 Screenshots
-(Add screenshots of your Streamlit app here for better visualization.)
+For Streamlit Community Cloud, add `OPENWEATHER_API_KEY` under the app's **Settings → Secrets**:
 
-Requirements
-Python 3.7+
+```toml
+OPENWEATHER_API_KEY = "your_api_key"
+```
 
-Streamlit
+Never commit API keys, `.env` files, or Streamlit secrets to Git.
 
-Requests
+## Screenshots and demo
 
-Pandas
+No screenshot assets or verified public deployment URL are currently included in this repository. Add genuine dashboard screenshots under `screenshots/` and link a live deployment here after publishing it.
 
-Seaborn
+## Current limitations
 
-Matplotlib
+- The dashboard requests current conditions, not historical observations or forecasts.
+- The city list is fixed in the application code.
+- API availability, rate limits, and returned city data depend on the OpenWeatherMap account and service.
+- The charts summarize the cities successfully returned by the API at the time of the request.
 
- API Used
-OpenWeatherMap Current Weather API
+## Author
 
-Learning Outcome
-Working with real-time APIs
-
-Building Streamlit apps for data presentation
-
-Performing EDA and visualizations
-
-Converting raw JSON data into insightful visuals
-
-Contributing
-Pull requests and improvements are welcome!
-
-License
-This project is licensed under the MIT License.
-
+**Sonu Kumar Suman** · [GitHub](https://github.com/SonuKumar-suman09) · [Portfolio](https://sonu123.vercel.app/)
